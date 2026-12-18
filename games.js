@@ -14,7 +14,7 @@ const games=[
  ['🎯','Punktlandung','Stoppt den wandernden Stern möglichst genau in der Mitte. Wer den geringsten Abstand hat, gewinnt.',aim],
  ['🥁','Trommelwirbel','Tippt nacheinander fünf Sekunden lang so oft wie möglich auf die Trommel. Die meisten Treffer gewinnen.',drum],
  ['🎲','Würfelglück','Würfelt reihum bis zu dreimal. Behaltet euren Wurf oder riskiert ihn für einen neuen. Der höchste Wert gewinnt.',dice],
- ['🎄','Baumschmuck','Zählt die goldenen Sterne zwischen den anderen Symbolen. Gebt nacheinander eure Zahl ein. Die beste Schätzung gewinnt.',stars],
+ ['🎄','Baumschmuck','Ab „Bereit“ habt ihr jeweils 5 Sekunden zum Zählen. Nur ⭐ zählt, 🌟 zählt nicht. Danach verschwindet das Feld und ihr gebt euren Tipp ab. Die beste Schätzung gewinnt.',stars],
  ['🧮','Kopfrechnen','Alle rechnen gleichzeitig ohne Hilfsmittel. Wer zuerst das richtige Ergebnis ruft, gewinnt.',mathGame],
  ['🧳','Mein Weihnachtssack','Wiederholt reihum die ganze Packliste in der richtigen Reihenfolge und fügt einen Gegenstand hinzu. Bei einem Fehler scheidet ihr aus.',()=>elimination(()=> 'Ich packe in meinen Sack …',12)],
  ['🎤','Reimduell','Findet reihum neue Reime auf das angezeigte Wort. Wiederholungen und Zeitüberschreitungen kosten euch den Platz.',()=>elimination(()=> 'Reimt euch auf „'+rhyme+'“',7)],
@@ -216,15 +216,19 @@ function timing(reaction){
 }
 function guess(question,answer,icons){
  turns(done=>{
-  page(question)
-  if(icons){const grid=el('div',icons);grid.style.cssText='font-size:23px;display:grid;grid-template-columns:repeat(6,1fr)'
-   grid.textContent=''
-   for(const icon of icons){const s=document.createElement('span');s.textContent=icon;grid.append(s)}
+  function showInput(){
+   page(icons?'Wie viele ⭐ waren es?':question)
+   const f=el('form',''),input=document.createElement('input')
+   input.type='number';input.inputMode='numeric';input.min=0;input.required=true;input.placeholder='Deine Zahl';input.autocomplete='off'
+   f.append(input,button('Abgeben',null))
+   f.onsubmit=e=>{e.preventDefault();let v=input.valueAsNumber;done(-Math.abs(v-answer),v)}
   }
-  const f=el('form',''),input=document.createElement('input')
-  input.type='number';input.inputMode='numeric';input.min=0;input.required=true;input.placeholder='Deine Zahl';input.autocomplete='off'
-  f.append(input,button('Abgeben',null))
-  f.onsubmit=e=>{e.preventDefault();let v=input.valueAsNumber;done(-Math.abs(v-answer),v)}
+  if(!icons)return showInput()
+  page(question)
+  countdown(5,showInput)
+  const grid=el('div','')
+  grid.style.cssText='font-size:clamp(16px,4svh,26px);display:grid;grid-template-columns:repeat(6,1fr)'
+  for(const icon of icons){const s=document.createElement('span');s.textContent=icon;grid.append(s)}
  },String,'Lösung: '+answer)
 }
 function estimate(){
