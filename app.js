@@ -1,7 +1,7 @@
 ﻿const $=s=>document.querySelector(s), tau=Math.PI*2
 const canvas=$('#disc'), ctx=canvas.getContext('2d')
 const cards=[...questions,...challenges]
-const defaultNames=['Theresa','Christian','Anna','Daniel','Monika','Martin']
+const defaultNames=['Adam','Eva']
 let state={names:[...defaultNames],used:[],demo:true}
 try{state=JSON.parse(localStorage.getItem('fest1'))||state}catch{$('#warning').hidden=false}
 if(state.demo)state.names=[...defaultNames]
@@ -76,35 +76,10 @@ function renderList(){
   b.onclick=()=>{state.names.splice(i,1);changed()}
   $('#list').append(b)
  })
- $('#demo').textContent=state.demo?'Die Standardnamen sind aktiv.':'Deine eigene Liste ist aktiv.'
- $('#switchNames').hidden=state.demo&&!state.customNames
- $('#switchNames').textContent=state.demo?'Eigene Liste wiederherstellen':'Standardnamen verwenden'
- $('#restoreNames').hidden=state.demo||!state.customNames
  $('#clear').hidden=!state.names.length
 }
 function changed(){
- state.demo=false;refreshNames()
-}
-function refreshNames(){
- save();renderList();angle=0;rotate();draw();input.setCustomValidity('')
-}
-$('#restoreNames').onclick=()=>{
- if(!confirm('Aktuelle Namen durch die gesicherte eigene Liste ersetzen?'))return
- state.names=state.customNames
- delete state.customNames
- changed()
-}
-$('#switchNames').onclick=()=>{
- if(state.demo){
-  state.names=state.customNames
-  delete state.customNames
- }else{
-  if(state.customNames&&!confirm('Die bisher gesicherte eigene Liste durch die aktuelle Liste ersetzen?'))return
-  state.customNames=state.names
-  state.names=[...defaultNames]
- }
- state.demo=!state.demo
- refreshNames()
+ state.demo=false;save();renderList();angle=0;rotate();draw();input.setCustomValidity('')
 }
 $('#people').onclick=()=>{renderList();$('#edit').showModal()}
 $('#clear').onclick=()=>{
