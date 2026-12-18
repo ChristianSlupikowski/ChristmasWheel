@@ -65,7 +65,8 @@ function draw(){
 }
 draw()
 for(const dialog of document.querySelectorAll('dialog')){
- let b=document.createElement('button');b.className='close';b.textContent='×';b.ariaLabel='Schließen'
+ let b=document.createElement('button');b.className='close';b.ariaLabel='Schließen'
+ b.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
  b.onclick=()=>dialog.close();dialog.append(b)
 }
 const input=$('input')
