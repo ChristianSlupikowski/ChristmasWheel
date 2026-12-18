@@ -1,8 +1,10 @@
 ﻿const $=s=>document.querySelector(s), tau=Math.PI*2
 const canvas=$('#disc'), ctx=canvas.getContext('2d')
 const cards=[...questions,...challenges]
-let state={names:['Anna','Ben','Clara','David','Emma','Felix'],used:[],demo:true}
+const defaultNames=['Theresa','Christian','Anna','Daniel','Monika','Martin']
+let state={names:[...defaultNames],used:[],demo:true}
 try{state=JSON.parse(localStorage.getItem('fest1'))||state}catch{$('#warning').hidden=false}
+if(state.demo)state.names=[...defaultNames]
 function save(){
  try{localStorage.setItem('fest1',JSON.stringify(state))}catch{$('#warning').hidden=false}
 }
