@@ -34,27 +34,67 @@ function shuffle(a){
 }
 const party=$('#party'),stage=$('#stage'),prefs=$('#prefs')
 party.querySelector('.close').remove()
-prefs.insertAdjacentHTML('beforeend',`<hr><label>Sonderrunden<select id="frequency">
-<option value="random">Alle 3–5 Drehungen</option>
-<option value="3">Alle 3 Drehungen</option><option value="4">Alle 4 Drehungen</option>
-<option value="5">Alle 5 Drehungen</option><option value="off">Aus</option></select></label>
-<label><input style="width:auto" type="checkbox" id="sound"> Klang bei Sonderrunden</label>
-<p id="progress"></p><button id="now">Sonderrunde starten</button>`)
-state.frequency??='random'
+prefs.insertAdjacentHTML('beforeend',`<hr>
+<label><input type="checkbox" id="autoGames"> Automatische Sonderrunden</label>
+<fieldset id="interval"><legend>Normale Drehungen dazwischen</legend>
+<label>Mindestens<input type="number" inputmode="numeric" min="1" required id="minRounds"></label>
+<label>Höchstens<input type="number" inputmode="numeric" min="1" required id="maxRounds"></label>
+</fieldset>
+<p id="rangeHint" role="status"></p>
+<label><input type="checkbox" id="sound"> Klang bei Sonderrunden</label>
+<p id="progress" role="status"></p>
+<button id="resetGames">Minispiele zurücksetzen</button>
+<button class="gold" id="now">Sonderrunde starten</button>`)
+const fixedInterval=Number(state.frequency)
+state.minRounds??=fixedInterval||3
+state.maxRounds??=fixedInterval||5
+state.frequency=state.frequency==='off'?'off':'range'
 state.played??=[]
 state.sound??=true
 function schedule(){
- state.until=state.frequency==='random'?pick([3,4,5]):Number(state.frequency)||0
+ state.until=state.minRounds+Math.floor(Math.random()*(state.maxRounds-state.minRounds+1))
  save()
 }
 if(state.until==null)schedule()
-$('#frequency').value=state.frequency
-$('#frequency').onchange=e=>{state.frequency=e.target.value;schedule()}
+const low=$('#minRounds'),high=$('#maxRounds'),autoGames=$('#autoGames')
+function showInterval(){
+ low.value=state.minRounds
+ high.value=state.maxRounds
+ autoGames.checked=state.frequency!=='off'
+ $('#interval').disabled=!autoGames.checked
+ $('#rangeHint').textContent=''
+}
+low.oninput=high.oninput=()=>{
+ const min=low.valueAsNumber,max=high.valueAsNumber
+ const valid=Number.isSafeInteger(min)&&Number.isSafeInteger(max)&&min>=1&&max>=min
+ $('#rangeHint').textContent=valid?'': 'Nicht gespeichert. Gib ganze Zahlen ab 1 ein. Das Maximum darf nicht kleiner als das Minimum sein.'
+ if(!valid||min===state.minRounds&&max===state.maxRounds)return
+ state.minRounds=min
+ state.maxRounds=max
+ schedule()
+}
+autoGames.onchange=()=>{
+ state.frequency=autoGames.checked?'range':'off'
+ showInterval()
+ schedule()
+}
 $('#sound').checked=state.sound
 $('#sound').onchange=e=>{state.sound=e.target.checked;save()}
-$('#settings').addEventListener('click',()=>{
- $('#progress').textContent=state.names.length<2?'Mindestens zwei Namen erforderlich.':state.played.length+' von '+games.length+' Minispielen gespielt.'
+function gameProgress(){
+ $('#progress').textContent=state.played.length+' von '+games.length+' Minispielen gespielt.'+(state.names.length<2?' Mindestens zwei Namen erforderlich.':'')
+ $('#resetGames').disabled=!state.played.length
  $('#now').disabled=state.names.length<2
+}
+$('#resetGames').onclick=()=>{
+ if(!confirm('Alle Minispiele wieder freigeben? Fragen und Aufgaben bleiben unverändert.'))return
+ state.played=[]
+ save()
+ gameProgress()
+}
+$('#settings').addEventListener('click',()=>{
+ showInterval()
+ gameProgress()
+ prefs.scrollTop=0
 })
 function specialDue(){
  return state.names.length>=2 && state.frequency!=='off' && state.until<=0
