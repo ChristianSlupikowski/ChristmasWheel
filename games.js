@@ -129,6 +129,7 @@ function countdown(seconds,done){
   label.textContent=left+' s'
   if(!left){stopGame();done()}
  },100)
+ return label
 }
 function secret(verb,words){
  const actor=players[0]
@@ -243,8 +244,18 @@ function drum(){
  turns(done=>{
   page('Trommelwirbel!')
   let n=0
-  button('🥁 0',e=>{e.currentTarget.textContent='🥁 '+(++n)},'signal')
-  countdown(5,()=>done(n))
+  const pad=button('🥁 0',e=>{e.currentTarget.textContent='🥁 '+(++n)},'signal')
+  const status=countdown(5,()=>{
+   pad.disabled=true
+   pad.textContent='🥁 '+n+' Treffer'
+   status.textContent='Zeit vorbei!'
+   proceed.style.visibility='visible'
+   timer=setTimeout(()=>{proceed.disabled=false},1000)
+  })
+  // Platz schon vor dem ersten Schlag reservieren, damit das Spielfeld stehen bleibt.
+  const proceed=button('Weiter',()=>done(n))
+  proceed.disabled=true
+  proceed.style.visibility='hidden'
  },n=>n+' Treffer')
 }
 function aim(){
