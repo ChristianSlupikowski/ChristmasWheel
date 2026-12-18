@@ -76,11 +76,35 @@ function renderList(){
   b.onclick=()=>{state.names.splice(i,1);changed()}
   $('#list').append(b)
  })
- $('#demo').hidden=!state.demo
+ $('#demo').textContent=state.demo?'Die Standardnamen sind aktiv.':'Deine eigene Liste ist aktiv.'
+ $('#switchNames').hidden=state.demo&&!state.customNames
+ $('#switchNames').textContent=state.demo?'Eigene Liste wiederherstellen':'Standardnamen verwenden'
+ $('#restoreNames').hidden=state.demo||!state.customNames
  $('#clear').hidden=!state.names.length
 }
 function changed(){
- state.demo=false;save();renderList();angle=0;rotate();draw();input.setCustomValidity('')
+ state.demo=false;refreshNames()
+}
+function refreshNames(){
+ save();renderList();angle=0;rotate();draw();input.setCustomValidity('')
+}
+$('#restoreNames').onclick=()=>{
+ if(!confirm('Aktuelle Namen durch die gesicherte eigene Liste ersetzen?'))return
+ state.names=state.customNames
+ delete state.customNames
+ changed()
+}
+$('#switchNames').onclick=()=>{
+ if(state.demo){
+  state.names=state.customNames
+  delete state.customNames
+ }else{
+  if(state.customNames&&!confirm('Die bisher gesicherte eigene Liste durch die aktuelle Liste ersetzen?'))return
+  state.customNames=state.names
+  state.names=[...defaultNames]
+ }
+ state.demo=!state.demo
+ refreshNames()
 }
 $('#people').onclick=()=>{renderList();$('#edit').showModal()}
 $('#clear').onclick=()=>{

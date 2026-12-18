@@ -51,9 +51,11 @@ input{width:0;flex:1}
 <p id="hint">Oder wische über das Rad</p>
 <button id="people"><svg width="23" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 3q7 4 0 8m2 3q5 1 4 7"/></svg> &nbsp;Namen bearbeiten <span id="count"></span></button>
 </main>
-<dialog id="edit"><h2>Wer spielt mit?</h2><form><input aria-label="Name" placeholder="Name" maxlength="28" required><button>Hinzufügen</button></form><div id="list"></div><p id="demo">Zum Start sind Beispielnamen eingetragen.</p><button id="clear">Alle Namen entfernen</button><p><button class="gold" onclick="this.closest('dialog').close()">Fertig</button></p></dialog>
+<dialog id="edit"><h2>Wer spielt mit?</h2><form><input aria-label="Name" placeholder="Name" maxlength="28" required><button>Hinzufügen</button></form><div id="list"></div><p id="demo"></p><p><button id="switchNames"></button><button id="restoreNames">Gesicherte Liste laden</button></p><button id="clear">Alle Namen entfernen</button><p><button class="gold" onclick="this.closest('dialog').close()">Fertig</button></p></dialog>
 <dialog id="prefs"><h2>Einstellungen</h2><p id="stats"></p><p>Jeder Name hat bei jeder Drehung die gleiche Chance. Namen und Karten bleiben in diesem Browser.</p><button id="reset">Alle Karten wieder aktivieren</button></dialog>
 <dialog id="result"><small id="kind"></small><h2 id="who"></h2><p id="task"></p><p>Danach darfst du ein Geschenk öffnen!</p><button class="gold" onclick="this.closest('dialog').close()">Nächste Runde</button></dialog>
 <script src="cards.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </html>
+
+
