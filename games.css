@@ -1,0 +1,22 @@
+﻿#party{width:min(94vw,560px);max-height:95svh;padding:28px 16px;background:radial-gradient(ellipse at top,#165d51,#042d30);border:2px solid #efcb84}
+#party::backdrop{background:#00191cec}
+#stage{overflow-wrap:anywhere}
+#stage button{margin:5px;max-width:100%;overflow-wrap:anywhere}
+#stage p{margin:14px auto;max-width:38ch;white-space:pre-line}
+#stage h2{margin:15px auto;color:#ffdf9a}
+#stage input{min-width:0;text-align:center}
+#leave{display:block;margin:20px auto 0;border:none;background:transparent;text-decoration:underline;font-size:14px;color:#c2dbd4}
+#prefs select{display:block;margin:10px auto 16px;padding:10px;border-radius:10px;font:inherit;max-width:100%}
+#prefs hr{border:0;border-top:1px solid #ffffff44;margin:20px 0}
+#stage .signal{display:block;height:22svh;width:95%;margin:12px auto;font-size:26px;background:#9c2536;touch-action:none;user-select:none}
+#stage .go{background:#057947;border:4px solid #8ffca1}
+#stage .gift{font-size:30px;border-radius:16px;padding:12px}
+#stage .symbol{font-size:56px;margin:12px auto 0}
+#field{height:48svh;background:#012223;touch-action:none;position:relative;overflow:hidden;border-radius:18px;user-select:none}
+#field span{position:absolute;transform:translate(-50%,-50%);border:5px solid #8edbc5;border-radius:50%;width:82px;height:82px;box-shadow:0 0 24px #87f9ef99}
+#field .chosen{background:#e5a944;border-color:#ffeab3;box-shadow:0 0 35px gold}
+@media(prefers-reduced-motion:no-preference){
+#party[open]{animation:arrive .45s ease-out}
+.symbol{animation:arrive .65s ease-out}
+@keyframes arrive{from{opacity:0;transform:scale(.7) rotate(-6deg)}70%{transform:scale(1.05)}to{opacity:1;transform:none}}
+}
