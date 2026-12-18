@@ -110,7 +110,8 @@ function spin(direction=1){
  if(busy||drag)return
  const n=state.names.length,pool=remaining()
  if(!n)return $('#people').click()
- if(!pool.length)return $('#settings').click()
+ const special=specialDue()
+ if(!special&&!pool.length)return $('#settings').click()
  busy=true
  for(let b of document.querySelectorAll('main button'))b.disabled=true
  let i=Math.floor(Math.random()*n),start=angle,target=-tau*i/n
@@ -121,13 +122,19 @@ function spin(direction=1){
   angle=start+delta*(1-(1-p)**3);rotate()
   if(p<1)return requestAnimationFrame(frame)
   angle=target;rotate()
+  busy=false
+  for(let b of document.querySelectorAll('main button'))b.disabled=false
+  if(special){
+   schedule()
+   startGame()
+   return
+  }
+  if(n>=2&&state.frequency!=='off')state.until--
   let card=pool[Math.floor(Math.random()*pool.length)]
   state.used.push(card);save()
   $('#who').textContent=state.names[i]+', du bist dran!'
   $('#kind').textContent=questions.includes(card)?'FAMILIENFRAGE':'MINI-AUFGABE'
   $('#task').textContent=card
-  busy=false
-  for(let b of document.querySelectorAll('main button'))b.disabled=false
   $('#result').showModal()
  }
  requestAnimationFrame(frame)

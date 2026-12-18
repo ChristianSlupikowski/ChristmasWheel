@@ -56,12 +56,14 @@ $('#settings').addEventListener('click',()=>{
  $('#progress').textContent=state.names.length<2?'Mindestens zwei Namen erforderlich.':state.played.length+' von '+games.length+' Minispielen gespielt.'
  $('#now').disabled=state.names.length<2
 })
-$('#now').onclick=()=>{prefs.close();startGame()}
-$('#result').addEventListener('close',()=>{
- if(state.names.length>=2&&state.frequency!=='off'){
-  if(--state.until<=0){schedule();startGame()}else save()
- }
-})
+function specialDue(){
+ return state.names.length>=2 && state.frequency!=='off' && state.until<=0
+}
+$('#now').onclick=()=>{
+ prefs.close()
+ if(specialDue())schedule()
+ startGame()
+}
 let players,rhyme,timer,animation,audio
 function chime(){
  if(!state.sound||!window.AudioContext)return
